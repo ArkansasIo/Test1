@@ -1,0 +1,12 @@
+import { strict as assert } from "node:assert";
+import { classes,zones,skills,starterGear,quests,bestiary } from "../src/data.js";
+import { worldRegions,bossCatalog,dungeonCatalog,professions,itemAffixes,progressionSystems,pvpModes } from "../src/content.js";
+assert.equal(classes.length,4);
+assert.equal(zones.length,4);
+assert.equal(skills.length,5);
+assert.equal(starterGear.length,9);
+assert.ok(quests.length>=3 && bestiary.length>=4);
+assert.ok(worldRegions.length>=5 && bossCatalog.length>=5);
+assert.ok(dungeonCatalog.length>=4 && professions.length===11);
+assert.ok(itemAffixes.length>=8 && progressionSystems.length>=6 && pvpModes.length===4);
+console.log("Eclipse Realms data smoke tests passed.");
