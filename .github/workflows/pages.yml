@@ -11,7 +11,7 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  deploy:
+  validate-and-deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -19,6 +19,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Validate JavaScript syntax
+        run: |
+          node --check src/main.js
+          node --check src/features.js
+          node --check src/data.js
+          node --check src/content.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload static site
