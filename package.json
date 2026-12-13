@@ -1,0 +1,10 @@
+{
+  "name": "eclipse-realms",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/data-smoke.test.js",
+    "check": "node --check src/main.js && node --check src/features.js && node --check src/data.js && node --check src/content.js"
+  }
+}
